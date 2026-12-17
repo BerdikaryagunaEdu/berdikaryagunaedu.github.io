@@ -117,6 +117,8 @@
   .nav { display: flex; align-items: center; gap: 4px; }
   .nav a:not(.btn) { padding: 8px 12px; font-size: 14.5px; font-weight: 500; color: var(--silver-200); text-decoration: none; border-radius: 999px; transition: color .2s, background .2s; }
   .nav a:not(.btn):hover, .nav a.is-current { color: var(--white); background: rgba(255, 255, 255, .07); }
+  .nav__login { margin-left: 12px; }
+  .nav__login svg { width: 16px; height: 16px; }
   .nav__cta { margin-left: 8px; background: var(--metal); color: var(--navy-900); }
   .nav__cta:hover { background: var(--metal); }
 
@@ -280,19 +282,14 @@
   .cta .btn { flex: none; position: relative; z-index: 1; }
 
   /* tim */
-  .team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .member { text-align: center; padding: 30px 18px 26px; border-radius: var(--radius); border: 1px solid var(--silver-200); background: var(--white); transition: transform .25s, box-shadow .25s; }
-  .member:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .avatar { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%; font-size: 24px; font-weight: 700; letter-spacing: .04em; color: var(--navy-800); background: var(--metal); border: 3px solid var(--white); box-shadow: 0 0 0 1px var(--silver-300), var(--shadow-sm); }
-  .member--lead .avatar { color: var(--silver-100); background: linear-gradient(150deg, var(--navy-700), var(--navy-950)); box-shadow: 0 0 0 2px var(--silver-300), var(--shadow); }
-  .member h3 { font-size: 15.5px; line-height: 1.35; }
-  .member p { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
 
-  .org { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 24px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--silver-200); background: var(--paper); }
-  .org__item { padding: 18px 20px; display: flex; align-items: baseline; gap: 10px; }
-  .org__item + .org__item { border-left: 1px solid var(--silver-200); }
-  .org__item strong { font-size: 24px; font-weight: 800; color: var(--navy-800); }
-  .org__item span { font-size: 13.5px; color: var(--muted); line-height: 1.3; }
+
+  .founder { display: flex; align-items: center; gap: 28px; max-width: 620px; padding: 32px 36px; border-radius: var(--radius); border: 1px solid var(--silver-200); background: linear-gradient(135deg, var(--white), var(--paper)); box-shadow: var(--shadow-sm); }
+  .avatar--founder { flex: none; width: 104px; height: 104px; margin: 0; font-size: 30px; color: var(--silver-100); background: linear-gradient(150deg, var(--navy-700), var(--navy-950)); box-shadow: 0 0 0 2px var(--silver-300), var(--shadow); }
+  .founder h3 { font-size: 22px; }
+  .founder__role { margin-top: 6px; display: inline-block; padding: 4px 14px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-800); background: var(--metal); border: 1px solid var(--silver-300); border-radius: 999px; }
+  .founder__org { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
 
   /* roadmap */
   .roadmap { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; }
@@ -347,10 +344,6 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1020px) {
-    .team { grid-template-columns: repeat(3, 1fr); }
-    .org { grid-template-columns: repeat(3, 1fr); }
-    .org__item:nth-child(4) { border-left: 0; }
-    .org__item:nth-child(n+4) { border-top: 1px solid var(--silver-200); }
     .footer__grid { grid-template-columns: 1fr 1fr; }
   }
 
@@ -368,7 +361,8 @@
     }
     .nav.is-open { transform: none; opacity: 1; visibility: visible; }
     .nav a:not(.btn) { padding: 13px 12px; font-size: 16px; border-radius: 10px; }
-    .nav__cta { margin: 10px 0 0; padding: 14px; }
+    .nav__login { margin: 10px 0 0; padding: 14px; }
+    .nav__cta { margin: 8px 0 0; padding: 14px; }
 
     .hero { padding: 56px 0 96px; }
     .hero__grid { grid-template-columns: 1fr; gap: 40px; }
@@ -396,6 +390,7 @@
   }
 
   @media (max-width: 560px) {
+    .founder { flex-direction: column; text-align: center; gap: 18px; padding: 28px 22px; }
     .container { width: min(1160px, 100% - 32px); }
     :root { --header-h: 64px; }
     .brand__logo { width: 38px; height: 38px; }
@@ -413,12 +408,6 @@
     .product__badge { position: static; display: inline-block; margin-bottom: 16px; }
     .tabs__list { display: flex; }
     .tabs__list button { flex: 1; min-width: 0; padding: 11px 8px; }
-    .team { grid-template-columns: repeat(2, 1fr); }
-    .member--lead { grid-column: 1 / -1; }
-    .org { grid-template-columns: repeat(2, 1fr); }
-    .org__item:nth-child(n) { border-left: 0; border-top: 1px solid var(--silver-200); }
-    .org__item:nth-child(1) { grid-column: 1 / -1; border-top: 0; }
-    .org__item:nth-child(odd):not(:first-child) { border-left: 1px solid var(--silver-200); }
     .addon { flex-direction: column; align-items: flex-start; }
     .addon__price { text-align: left; }
     .footer__grid { grid-template-columns: 1fr; gap: 28px; }
@@ -443,9 +432,12 @@
         <a href="#produk" data-scroll>Produk</a>
         <a href="#jenjang" data-scroll>Jenjang</a>
         <a href="#harga" data-scroll>Harga</a>
-        <a href="#tim" data-scroll>Tim</a>
+        <a href="#tim" data-scroll>Founder</a>
         <a href="#kontak" data-scroll>Kontak</a>
         <a href="#tentang" data-scroll>Tentang</a>
+        <a class="btn btn--ghost btn--sm nav__login" href="member.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Masuk
+        </a>
         <a class="btn btn--primary btn--sm nav__cta" href="#harga" data-scroll>Lihat Paket</a>
       </nav>
 
@@ -741,51 +733,22 @@
       </div>
     </section>
 
-    <!-- TIM -->
+    <!-- FOUNDER -->
     <section class="section" id="tim">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow">Tim Pimpinan</p>
-          <h2>Orang-orang di balik Berdikaryaguna Edu.</h2>
-          <p>Didukung 24 orang di lima bagian: direksi, akademik &amp; konten, teknologi, pemasaran &amp; kemitraan, serta administrasi &amp; keuangan.</p>
+          <p class="eyebrow">Founder</p>
+          <h2>Sosok di balik Berdikaryaguna Edu.</h2>
         </div>
 
-        <div class="team reveal">
-          <article class="member member--lead">
-            <span class="avatar" aria-hidden="true">MA</span>
-            <h3>Muhammad Arkan Pratama, S.E.</h3>
-            <p>Direktur Utama</p>
-          </article>
-          <article class="member">
-            <span class="avatar" aria-hidden="true">NP</span>
-            <h3>Nadia Putri Maharani, S.Pd.</h3>
-            <p>Manajer Akademik &amp; Konten</p>
-          </article>
-          <article class="member">
-            <span class="avatar" aria-hidden="true">RA</span>
-            <h3>Rizky Aditya Firmansyah, S.Kom.</h3>
-            <p>Manajer Teknologi</p>
-          </article>
-          <article class="member">
-            <span class="avatar" aria-hidden="true">DA</span>
-            <h3>Dinda Ayu Lestari, S.M.</h3>
-            <p>Manajer Pemasaran &amp; Kemitraan</p>
-          </article>
-          <article class="member">
-            <span class="avatar" aria-hidden="true">FM</span>
-            <h3>Farhan Maulana, S.Ak.</h3>
-            <p>Manajer Administrasi &amp; Keuangan</p>
-          </article>
-        </div>
-
-        <div class="org reveal" aria-label="Struktur organisasi">
-          <div class="org__item"><strong>1</strong><span>Direktur Utama</span></div>
-          <div class="org__item"><strong>8</strong><span>Akademik &amp; Konten</span></div>
-          <div class="org__item"><strong>5</strong><span>Teknologi</span></div>
-          <div class="org__item"><strong>5</strong><span>Pemasaran &amp; Kemitraan</span></div>
-          <div class="org__item"><strong>5</strong><span>Administrasi &amp; Keuangan</span></div>
-        </div>
-        <p class="footnote">Nama dan susunan tim di atas adalah data simulasi.</p>
+        <article class="founder reveal">
+          <span class="avatar avatar--founder" aria-hidden="true">SJ</span>
+          <div>
+            <h3>Siti Junaida, S.Pd., Gr.</h3>
+            <p class="founder__role">Founder</p>
+            <p class="founder__org">Berdikaryaguna Edu · Berdikaryaguna Indonesia</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -872,7 +835,7 @@
       <div class="footer__col">
         <h4>Perusahaan</h4>
         <a href="#tentang" data-scroll>Tentang</a>
-        <a href="#tim" data-scroll>Tim</a>
+        <a href="#tim" data-scroll>Founder</a>
         <a href="#rencana" data-scroll>Peta Jalan</a>
         <a href="#kontak" data-scroll>Kontak</a>
       </div>
