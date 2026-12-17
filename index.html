@@ -153,27 +153,10 @@
   .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 34px 0 0; }
   .hero__chips li { padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--silver-200); border: 1px solid rgba(195, 202, 214, .25); border-radius: 999px; background: rgba(255, 255, 255, .03); }
 
-  /* Logo di atas, kartu ilustrasi di bawahnya (tidak menutupi logo) */
-  .hero__visual { display: flex; flex-direction: column; align-items: center; gap: 32px; }
-  .hero__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 540px; align-items: center; }
-  .emblem { position: relative; width: min(320px, 72%); aspect-ratio: 1; }
+  .hero__visual { display: flex; justify-content: center; }
+  .emblem { position: relative; width: min(360px, 80%); aspect-ratio: 1; }
   .emblem__logo { width: 100%; height: 100%; box-shadow: 0 30px 60px -10px rgba(0, 0, 0, .6); }
 
-  .mock { position: relative; background: rgba(255, 255, 255, .97); color: var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, .8); }
-  .mock--progress { padding: 16px 18px; }
-  .mock__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .mock__title { font-size: 13px; font-weight: 700; }
-  .mock__tag { font-size: 10.5px; font-weight: 600; color: var(--muted); padding: 2px 8px; background: var(--silver-100); border-radius: 999px; }
-  .bar { display: grid; grid-template-columns: 82px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; margin-top: 8px; }
-  .bar span { color: var(--muted); }
-  .bar b { text-align: right; font-weight: 700; color: var(--navy-800); }
-  .bar__track { height: 7px; border-radius: 99px; background: var(--silver-100); overflow: hidden; }
-  .bar__track i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--navy-700), var(--steel-400)); }
-  .mock--reco { display: flex; gap: 12px; align-items: center; padding: 12px 16px 12px 12px; }
-  .mock__icon { width: 38px; height: 38px; padding: 9px; border-radius: 10px; color: var(--white); background: linear-gradient(135deg, var(--navy-700), var(--navy-900)); flex: none; }
-  .mock__icon svg { fill: currentColor; stroke: none; }
-  .mock__label { display: block; font-size: 11px; color: var(--muted); }
-  .mock--reco strong { font-size: 13.5px; white-space: nowrap; }
 
   /* ---------- strip ---------- */
   .strip { position: relative; margin-top: -46px; z-index: 2; }
@@ -420,10 +403,7 @@
     .brand__sub { font-size: 9.5px; letter-spacing: .08em; }
     .hero__lead { font-size: 16.5px; }
     .hero__actions .btn { flex: 1 1 auto; }
-    .hero__visual { gap: 24px; }
     .emblem { width: 70%; }
-    .hero__cards { grid-template-columns: 1fr; }
-    .mock--progress { padding: 14px; }
     .strip__grid > div { padding: 18px; }
     .strip strong { font-size: 19px; }
     .name-card { padding: 18px; }
@@ -460,12 +440,12 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navigasi utama">
-        <a href="#tentang" data-scroll>Tentang</a>
         <a href="#produk" data-scroll>Produk</a>
         <a href="#jenjang" data-scroll>Jenjang</a>
         <a href="#harga" data-scroll>Harga</a>
         <a href="#tim" data-scroll>Tim</a>
         <a href="#kontak" data-scroll>Kontak</a>
+        <a href="#tentang" data-scroll>Tentang</a>
         <a class="btn btn--primary btn--sm nav__cta" href="#harga" data-scroll>Lihat Paket</a>
       </nav>
 
@@ -500,31 +480,9 @@
           </ul>
         </div>
 
-        <div class="hero__visual reveal" aria-label="Ilustrasi tampilan aplikasi">
+        <div class="hero__visual reveal">
           <div class="emblem">
             <span class="logo-disc emblem__logo"><img src="logo.jpg" alt="Logo Berdikaryaguna Indonesia"></span>
-          </div>
-
-          <div class="hero__cards">
-          <div class="mock mock--progress">
-            <div class="mock__head">
-              <span class="mock__title">Progres Belajar</span>
-              <span class="mock__tag">Ilustrasi</span>
-            </div>
-            <div class="bar"><span>Matematika</span><div class="bar__track"><i style="--w:78%"></i></div><b>78%</b></div>
-            <div class="bar"><span>B. Indonesia</span><div class="bar__track"><i style="--w:64%"></i></div><b>64%</b></div>
-            <div class="bar"><span>IPA</span><div class="bar__track"><i style="--w:52%"></i></div><b>52%</b></div>
-          </div>
-
-          <div class="mock mock--reco">
-            <span class="mock__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.5L12 15.2 7 17.9l1.2-5.5L4 8.6 9.6 8z"/></svg>
-            </span>
-            <div>
-              <span class="mock__label">Rekomendasi materi</span>
-              <strong>Ulangi: Pecahan Senilai</strong>
-            </div>
-          </div>
           </div>
         </div>
       </div>
@@ -968,8 +926,9 @@
     var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
     function markCurrent() {
       var pos = window.pageYOffset + headerOffset() + 120;
-      var current = -1;
-      sections.forEach(function (s, i) { if (s && s.offsetTop <= pos) current = i; });
+      // urutan menu tidak harus sama dengan urutan bagian di halaman: pilih bagian terdekat di atas posisi baca
+      var current = -1, best = -1;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= pos && s.offsetTop > best) { best = s.offsetTop; current = i; } });
       navLinks.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
     }
     window.addEventListener('scroll', markCurrent, { passive: true });
